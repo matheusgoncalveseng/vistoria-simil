@@ -42,7 +42,7 @@ main{max-width:980px;margin:0 auto;padding:14px calc(14px + env(safe-area-inset-
 .chip.bad{border-style:dashed}
 .chip.bad.on{background:var(--red);border-color:var(--red)}
 .chip.mini{min-height:34px;padding:5px 10px;font-size:13px;background:var(--gl);border-color:var(--gl)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
 .grid .field{border-top:0;padding:4px 0}
 input[type=number],input[type=text],input[type=date],input[type=tel],input[type=email],textarea,select{width:100%;font:inherit;font-size:16px;border:1.5px solid #cfd4cd;border-radius:9px;padding:10px;background:#fff;color:var(--tx)}
 textarea{min-height:64px;resize:vertical;margin-top:8px}
@@ -90,6 +90,10 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--g2);border-color
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:20px;font-size:14px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.show{opacity:1}
 .sync{font-size:12px;background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:12px;padding:5px 9px;white-space:nowrap}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:44px;height:44px;border-radius:9px;border:1.5px solid #cfd4cd;background:#fff;font-size:22px;color:var(--g);font-weight:700;flex:0 0 auto}
+.stepper input{text-align:center;padding:10px 4px;min-width:0}
+.btn.icon{padding:8px 11px;font-size:16px}
 .empty{color:var(--mut);text-align:center;padding:24px 8px}
 @media (min-width:760px){.chip{font-size:15px}}
 @media print{header,.foot,.copy,.noprint{display:none!important}main{padding:0}.card{border:0}}
@@ -532,65 +536,105 @@ window.FIREBASE_CONFIG = {
    Toda a estrutura de campos está no SCHEMA abaixo.
    Para incluir/alterar um campo, edite só o SCHEMA.
    ============================================================ */
-const OUT='Outros, Vide Inform. Compl.';
+/* Opções idênticas aos formulários contingenciais da CAIXA (DEZ/2026) */
+const OUT='Outros, Vide Inform. Compl.', OUTC='Outros, Vide Inform. Complem.';
 const PADRAO=['Alto (superior, luxo)','Alto (por predominância)','Normal (c/ aspectos de alto)','Normal (forte predominância)','Normal (c/ aspectos de baixo)','Baixo','Mínimo'];
 const CONSERV=['Em construção ou na planta','Bom (aparência de novo)','Bom (aparência de usado)','Regular (reparos simples)','Regular (reparos importantes)','Ruim'];
-const INFRA=['Água Potável','Esgoto Sanitário','Energia Elétrica','Telefone','Pavimentação','Esgoto Pluvial','Gás Canalizado','Iluminação Pública',OUT];
+const INFRA=['Água Potável','Esgoto Sanitário','Energia Elétrica','Telefone','Pavimentação','Esgoto Pluvial','Gás Canalizado','Iluminação Pública'];
 const ESQ=['Alumínio','Ferro','Vidro Temperado','PVC','Madeira',OUT];
-const FACH=['Sem Revestimento','Cimentado','Pintura/Textura','Grafiato','Cerâmica de Baixa Qualidade','Ardósia ou Compatível','COBOGÓ','Vulcanizado ou Formicado','Granitina ou Compatível','Concreto Aparente','Cerâmica de Boa Qualidade','Porcelanato','Madeira ou Emadeirado','Granito ou Compatível','Mármore ou Compatível','Alumínio Composto','Pele de Vidro','Pastilha',OUT];
-const PISO=['Cimentado','Cerâmica Comercial','São Tomé','Emborrachado','Granitina','Formicado','Porcelanato 2º','Flutuante','Granito/Mármore 2º','Cerâmica Extra','Ardósia','Vinílico','Madeira','Granito/Mármore 1º','Porcelanato 1º',OUT];
-const PAREDE=['Cimentado','Cerâmica Comercial','São Tomé','Emborrachado','Azulejo','Granitina','Formicado','Porcelanato 2º','Granito/Mármore 2º','Pintura/Textura','Grafiato','Cerâmica Extra','Ardósia','Vinílico','Madeira','Granito/Mármore 1º','Porcelanato 1º',OUT];
+const FACH=['Sem Revestimento','Cimentado','Pintura/Textura','Grafiato','Cerâmica de Baixa Qualidade','Ardósia ou Compatível','COBOGO','Vulcanizado ou Formicado','Granitina ou Compatível','Concreto Aparente','Cerâmica de Boa Qualidade','Porcelanato','Madeira ou Emadeirado','Granito ou Compatível','Mármore ou Compatível','Alumínio Composto','Pele de Vidro','Pastilha',OUTC];
+const PISO_CASA=['Cimentado','Cerâmica Comercial','São Tomé','Emborrachado','Granitina','Formicado','Porcelanato 2ª','Flutuante','Granito/Mármore 2ª','Cerâmica Extra','Ardósia','Vinílico','Madeira','Granito/Mármore 1ª','Porcelanato 1ª',OUT];
+const PISO_PREDIO=['Cimentado','Cerâmica Comercial','São Tomé','Cerâmica Extra','Emborrachado','Azulejo','Granitina','Formicado','Porcelanato 2ª','Flutuante','Granito/Mármore 2ª','Pintura/Textura','Grafiato','Ardósia','Vinílico','Madeira','Granito/Mármore 1ª','Porcelanato 1ª',OUT];
 const POSICAO=['Meio de Quadra','Esquina','Isolado',OUT];
 const COTA=['Abaixo','Igual ou Acima',OUT];
 const CERC=['Não Possui','Parcial','Total'];
 const TCERC=['Sem Cercamento','Arame','Tela','Gradil','Muro',OUT];
-const NP='Aparentemente Não Possui', PVIC='Aparentemente Possui, Vide Informações Complementares', NPVIC='Aparentemente Não Possui, Vide Informações Complementares', PP='Aparentemente Possui';
+const IDADE=['Na Planta','<= 5','> 5 <= 10','> 10 <= 20','> 20 <= 50','> 50 <= 100','> 100'];
+const NP='Aparentemente Não Possui', PVIC='Aparentemente Possui, Vide Informações Complementares', NPVIC='Aparentemente Não Possui, Vide Informações Complementares', PP='Aparentemente Possui', NA='Não se aplica';
+const ROOMS=['Área(s) de Serviço','Área(s) de Serviço Descoberta(s)','Banheiro(s) Privativo(s)','Banheiro(s) Privativo(s) de Empregada','Banheiro(s) de Serviço','Banheiro(s) Social(ais)','Closet(s)','Copa(s)','Copa(s)/Cozinha(s) Conjugada(s)','Cozinha(s)','Cozinha(s)/Área(s) de Serviço Conjugada(s)','Cozinha(s) Americana(s)','Despensa(s)/Depósito(s)','Escritório(s)/Gabinete(s)','Hall(s)/Circulação','Lavabo(s)','Mezanino(s)','Quarto(s)','Quarto(s) de Empregada','Sacada(s)/Varanda(s)','Sala(s)','Terraço(s)'];
 
-const TIPOLOGIAS=['Casa','Casa em condomínio','Apartamento em condomínio','Lote','Lote em condomínio'];
+const TIPOLOGIAS=['Casa','Casa em condomínio','Apartamento em condomínio','Lote','Lote em condomínio','Sala comercial','Galpão comercial'];
 const isLote=v=>v.tipologia.startsWith('Lote');
-const isCondo=v=>v.tipologia.includes('condomínio');
+const isSala=v=>v.tipologia.startsWith('Sala');
+const isGalpao=v=>v.tipologia.startsWith('Galpão');
+const isComerc=v=>isSala(v)||isGalpao(v);
+const isCondo=v=>v.tipologia.includes('condomínio')||isSala(v);
+/* "isApto" = modelo Unidade em Prédio (apartamento e sala comercial) */
+const isApto=v=>v.tipologia.startsWith('Apartamento')||isSala(v);
+const casa=(d,v)=>!isApto(v), apto=(d,v)=>isApto(v);
 
 const SCHEMA=[
  {id:'entorno',nome:'Entorno',simil:'Reg./C. Customizáveis',show:()=>true,perfil:true,fields:[
-  {k:'usos',l:'Usos predominantes',t:'multi',o:['Residencial Unifamiliar','Residencial Multifamiliar','Comercial','Industrial','Institucional',OUT]},
+  {k:'usos',l:'Usos predominantes no logradouro',t:'multi',o:['Residencial Unifamiliar','Residencial Multifamiliar','Comercial','Industrial','Institucional',OUT]},
   {k:'infra',l:'Infraestrutura urbana',t:'multi',all:true,o:INFRA},
-  {k:'serv',l:'Serviços públicos e comunitários',t:'multi',all:true,o:['Coleta de Lixo','Transporte Coletivo','Comércio','Rede Bancária','Educação','Saúde','Segurança',OUT]},
+  {k:'serv',l:'Serviços públicos e comunitários',t:'multi',all:true,o:['Coleta de Lixo','Transporte Coletivo','Comércio','Rede Bancária','Educação','Saúde','Segurança']},
   {k:'padReg',l:'Padrão das edificações na região',t:'single',o:PADRAO},
-  {k:'_infl',l:'Influências valorizantes / desvalorizantes',t:'fixed',v:'Sem destaque / Sem destaque'},
-  {k:'via',l:'Via de acesso',t:'single',o:['Arterial ou Principal','Coletora ou Secundária','Local','Rodovia','Vicinal',OUT]},
+  {k:'_infl',l:'Influências valorizantes / desvalorizantes',t:'fixed',v:'Sem Destaque / Sem Destaque'},
+  {k:'via',l:'Via de acesso ao endereço',t:'single',o:['Arterial ou Principal','Coletora ou Secundária','Local','Rodovia','Vicinal',OUT]},
   {k:'regiao',l:'Região no contexto urbano',t:'single',o:['Região Central','Região Não Central','Ocupação Periférica/Suburbana','Não Inserido na Malha',OUT]}
  ]},
- {id:'edif',nome:'Edificação',simil:'Un. Avalianda I',show:v=>!isLote(v),fields:[
+ {id:'edif',nome:'Unidade',simil:'Un. Avalianda I',show:v=>!isLote(v),fields:[
   {k:'tipoVist',l:'Tipo de vistoria',t:'single',o:['Interna e Externa','Somente Externa','Não Realizada','Outras']},
   {k:'dataVist',l:'Data da vistoria',t:'date'},
-  {k:'conserv',l:'Estado de conservação',t:'single',o:CONSERV},
-  {k:'padAcab',l:'Padrão de acabamento',t:'single',o:PADRAO},
-  {k:'parExt',l:'Paredes externas',t:'single',o:['Alvenaria','Gesso','Madeira','Concreto','Aço','Outras']},
-  {k:'idade',l:'Idade estimada (anos)',t:'single',o:['Na Planta','<= 5','> 5 <= 10','> 10 <= 20','> 20 <= 50','> 50 <= 100','> 100']},
-  {k:'destin',l:'Destinação',t:'single',o:['Residencial-Comercial/Institucional','Comercial/Institucional','Residencial Unifamiliar','Residencial Multifamiliar','Industrial','Industrial-Comercial/Institucional',OUT]},
+  {k:'conserv',l:'Estado de conservação da unidade',t:'single',o:CONSERV},
+  {k:'padAcab',l:'Padrão de acabamento da unidade',t:'single',o:PADRAO},
+  {k:'parExt',l:'Paredes externas',t:'single',o:['Alvenaria','Gesso','Madeira','Concreto','Aço','Outras'],when:casa},
+  {k:'paredes',l:'Paredes',t:'single',o:['Alvenaria','Gesso','Madeira','Concreto','Aço','Outras'],when:apto},
+  {k:'idade',l:'Idade estimada (anos)',t:'single',o:IDADE,when:casa},
+  {k:'destin',l:'Uso / destinação',t:'single',o:['Residencial Unifamiliar','Residencial Multifamiliar','Residencial-Comercial/Institucional','Comercial/Institucional','Industrial','Industrial-Comercial/Institucional',OUT],when:casa},
+  {k:'uso',l:'Uso da unidade',t:'single',o:['Residencial','Comercial/Institucional','Misto',OUTC],when:apto},
   {k:'ocup',l:'Ocupação',t:'single',o:['Ocupado','Desocupado','Não Constatado','Desocupado (aparentemente foi ocupado)',OUT]},
+  {k:'posicaoFisica',l:'Posição física',t:'single',o:['Frente/Canto','Frente/Meio','Fundos/Canto','Fundos/Meio','Lateral',OUT],when:apto},
+  {t:'grid',l:'Andar e pavimentos',when:apto,fields:[{k:'andar',l:'Andar',t:'num'},{k:'qtdAndar',l:'Qtd. unidades no andar',t:'num'},{k:'pavUnidade',l:'Nº pav. da unidade',t:'num'}]},
+  {k:'cobertura',l:'Unidade cobertura?',t:'single',o:['Não','Sim'],when:apto},
   {k:'orient',l:'Orientação solar',t:'single',o:['Favorável','Desfavorável','Sem Influência']},
-  {k:'vista',l:'Vista',t:'single',o:['Favorável','Desfavorável','Sem Influência']},
-  {k:'implant',l:'Implantação / inserção',t:'single',o:['Isolado','Isolado (parte de empreend. não condominial)','Condomínio']},
-  {k:'locacao',l:'Locação no terreno',t:'single',o:['Isolada','Justaposta','Geminada']},
-  {t:'grid',l:'Vagas e pavimentos',hint:'deixe em branco o que for zero',fields:[
+  {k:'vista',l:'Vista panorâmica',t:'single',o:['Favorável','Desfavorável','Sem Influência']},
+  {k:'implant',l:'Implantação / inserção',t:'single',o:['Isolado','Isolado (parte de empreend. não condominial)','Condomínio'],when:casa},
+  {k:'locacao',l:'Locação no terreno',t:'single',o:['Isolada','Justaposta','Geminada'],when:casa},
+  {t:'grid',l:'Vagas e pavimentos',hint:'deixe em branco o que for zero',when:casa,fields:[
    {k:'vagCob',l:'Vagas cobertas',t:'num',opt:true},{k:'vagDesc',l:'Vagas descobertas',t:'num',opt:true},
-   {k:'nSS',l:'Nº SS',t:'num',opt:true},{k:'nTer',l:'Nº Térreos',t:'num'},{k:'nMez',l:'Nº Mezaninos',t:'num',opt:true},
+   {k:'nSS',l:'Nº Subsolos',t:'num',opt:true},{k:'nTer',l:'Nº Térreos',t:'num'},{k:'nMez',l:'Nº Mezaninos',t:'num',opt:true},
    {k:'nSobr',l:'Nº Sobrelojas',t:'num',opt:true},{k:'nPavOut',l:'Nº Pav. outros',t:'num',opt:true},{k:'nCob',l:'Nº Coberturas',t:'num',opt:true}]},
-  {k:'esqPrinc',l:'Esquadrias – fachada principal',t:'single',o:ESQ},
-  {k:'esqDem',l:'Esquadrias – demais fachadas',t:'single',o:ESQ},
-  {k:'fachPrinc',l:'Fachada principal',t:'single',o:FACH},
-  {k:'fachDem',l:'Demais fachadas',t:'single',o:FACH},
-  {k:'teto',l:'Teto',t:'single',o:['Telhado aparente','Forro de PVC','Forro de gesso','Forro de aglomerado','Forro de madeira','Forro metálico','Forro outros','Laje',OUT]},
-  {k:'cobert',l:'Cobertura',t:'single',o:['Telha de fibrocimento, sem laje','Telha metálica, sem laje','Telha de barro, sem laje','Telha de concreto, sem laje','Telha de fibrocimento, com laje','Telha metálica, com laje','Telha de barro, com laje','Telha de concreto, com laje','Laje impermeabilizada',OUT]}
+  {t:'grid',l:'Vagas',hint:'deixe em branco o que for zero',when:apto,fields:[
+   {k:'vcLivre',l:'Cobertas livres',t:'num',opt:true},{k:'vcBloq',l:'Cobertas bloqueadas/bloqueantes',t:'num',opt:true},
+   {k:'vdLivre',l:'Descobertas livres',t:'num',opt:true},{k:'vdBloq',l:'Descobertas bloqueadas/bloqueantes',t:'num',opt:true}]},
+  {k:'esqPrinc',l:'Esquadrias – fachada principal',t:'single',o:ESQ,when:casa},
+  {k:'esqDem',l:'Esquadrias – demais fachadas',t:'single',o:ESQ,when:casa},
+  {k:'fachPrinc',l:'Fachada principal',t:'single',o:FACH,when:casa},
+  {k:'fachDem',l:'Demais fachadas',t:'single',o:FACH,when:casa},
+  {k:'teto',l:'Teto',t:'single',o:['Telhado aparente','Forro de PVC','Forro de gesso','Forro de aglomerado','Forro de madeira','Forro metálico','Forro outros','Laje',OUT],when:casa},
+  {k:'cobert',l:'Cobertura',t:'single',o:['Telha de fibrocimento, sem laje','Telha metálica, sem laje','Telha de barro, sem laje','Telha de concreto, sem laje','Telha de fibrocimento, com laje','Telha metálica, com laje','Telha de barro, com laje','Telha de concreto, com laje','Laje impermeabilizada',OUT],when:casa}
+ ]},
+ {id:'predio',nome:'Prédio',simil:'Un. Avalianda I – Prédio',show:isApto,fields:[
+  {k:'implantacao',l:'Implantação / inserção',t:'single',o:['Condomínio','Condomínio (parte de outro condomínio)','Condomínio (parte de empreendimento não condominial)','Isolado','Isolado (parte de empreendimento não condominial)',OUTC]},
+  {k:'destinacao',l:'Destinação',t:'single',o:['Residencial','Comercial/Institucional','Misto',OUTC]},
+  {t:'grid',l:'Números do prédio',fields:[{k:'pavPredio',l:'Nº de pavimentos',t:'num'},{k:'subsolos',l:'Nº de subsolos',t:'num',opt:true},{k:'elevadores',l:'Nº de elevadores',t:'num',opt:true},{k:'unidadesPredio',l:'Nº de unidades no prédio',t:'num'}]},
+  {k:'ocupacaoTerreo',l:'Ocupação do térreo',t:'text'},
+  {k:'conservacaoPredio',l:'Estado de conservação do prédio',t:'single',o:CONSERV},
+  {k:'idade',l:'Idade estimada (anos)',t:'single',o:IDADE},
+  {k:'fachPrinc',l:'Acabamento fachada principal',t:'single',o:FACH},
+  {k:'fachDem',l:'Acabamento demais fachadas',t:'single',o:FACH},
+  {k:'esqPrinc',l:'Esquadrias fachada principal',t:'single',o:ESQ},
+  {k:'esqDem',l:'Esquadrias demais fachadas',t:'single',o:ESQ},
+  {k:'pisoCirculacao',l:'Piso das áreas de circulação',t:'single',o:PISO_PREDIO},
+  {k:'paredesCirculacao',l:'Paredes das áreas de circulação',t:'single',o:PISO_PREDIO},
+  {k:'caracCobertura',l:'Caracterização da cobertura',t:'single',o:['Cobertura Individual','Uso Coletivo','Uso Individual e Coletivo','Sem Utilização','Outros']},
+  {k:'padraoPredio',l:'Padrão de acabamento do prédio',t:'single',o:PADRAO}
  ]},
  {id:'acab',nome:'Acabamentos',simil:'Un. Avalianda II',show:v=>!isLote(v),fields:[
-  {k:'equip',l:'Equipamentos da unidade / empreendimento',t:'multi',excl:'Não Possui Equipamentos',qty:['Armários Embutidos','Outros Salões de Lazer'],o:['Aquecimento Solar','Armários Embutidos','Ar Condicionado','Campo de Futebol/Golfe','Equipamento de Segurança','Espaço com Churrasqueira','Espaço c/ Churrasqueira Privativo','Gerador','Lareira','Rede Interna de Gás','Mini-Quadra Esportiva','Piscina','Piscina Privativa','Playground','Poço Artesiano','Portaria e/ou Guarita','Salão de Festas','Outros Salões de Lazer','Sauna / Ofurô / Hidromassagem','Sauna / Ofurô / Hidromassagem Privativa','Quadra de Tênis','Quadra Poliesportiva','Central Aquecimento de Água','Pilotis',OUT,'Não Possui Equipamentos']},
-  {k:'pisoMolh',l:'Áreas molhadas – piso',t:'single',o:PISO},
-  {k:'parMolh',l:'Áreas molhadas – paredes',t:'single',o:PAREDE},
-  {k:'pisoSeco',l:'Áreas secas – piso',t:'single',o:PISO}
+  {k:'equip',l:'Equipamentos da unidade / empreendimento',t:'multi',excl:'Não Possui Equipamentos',qty:['Armários Embutidos','Outros Salões de Lazer'],o:['Aquecimento Solar','Armários Embutidos','Ar Condicionado','Campos de Futebol/Golfe','Equipamentos de Segurança','Espaço com Churrasqueira','Espaço c/ Churrasqueira Privativo','Estacionamento para visitantes','Gerador','Lareira','Rede Interna de Gás','Mini-Quadra Esportiva','Piscina','Piscina Privativa','Play Ground','Poço Artesiano','Portaria e/ou Guarita','Salão de Festas','Outros Salões de Lazer','Sauna / Ofurô / Hidromassagem','Sauna / Ofurô / Hidromassagem Privativa','Quadra de Tênis','Quadra Poliesportiva','Central Aquecimento de Água','Pilotis','Outros Equipamentos','Não Possui Equipamentos']},
+  {k:'pisoMolh',l:'Áreas molhadas – piso',t:'single',o:PISO_CASA,when:casa},
+  {k:'parMolh',l:'Áreas molhadas – paredes',t:'single',o:PISO_CASA,when:casa},
+  {k:'pisoSeco',l:'Áreas secas – piso',t:'single',o:PISO_CASA,when:casa},
+  {k:'pisoMolh',l:'Pisos molhados',t:'single',o:PISO_PREDIO,when:apto},
+  {k:'parMolh',l:'Paredes molhadas',t:'single',o:PISO_PREDIO,when:apto},
+  {k:'pisoSeco',l:'Pisos secos',t:'single',o:PISO_PREDIO,when:apto}
  ]},
- {id:'terreno',nome:'Terreno',simil:'Terreno',show:()=>true,fields:[
+ {id:'comodos',nome:'Cômodos',simil:'Un. Avalianda II',show:v=>!isLote(v),fields:[
+  {t:'grid',l:'Divisão interna',hint:'use + e − ; deixe em branco o que não existir',fields:ROOMS.map((r,i)=>({k:'cm'+String(i).padStart(2,'0'),l:r,t:'count',opt:true}))},
+  {k:'cmOutros',l:'Descrição outros',t:'text',opt:true}
+ ]},
+ {id:'terreno',nome:'Terreno',simil:'Terreno',show:v=>!isApto(v),fields:[
   {k:'tPos',l:'Posição',t:'single',o:POSICAO},
   {k:'tCota',l:'Cota / greide',t:'single',o:COTA},
   {k:'tForma',l:'Formato aproximado',t:'single',o:['Quadrado','Retangular','Triangular','Trapezoidal','Irregular','Outras, Vide Inform. Compl.']},
@@ -600,14 +644,27 @@ const SCHEMA=[
   {k:'tCercL',l:'Tipo de cercamento – laterais/fundo',t:'single',o:TCERC,when:d=>d.tCerc&&d.tCerc!=='Não Possui'},
   {k:'tVoc',l:'Vocação principal',t:'single',o:['Residência Unifamiliar','Residência Multifamiliar','Comercial','Institucional','Industrial',OUT]}
  ]},
+ {id:'galpao',nome:'Galpão',simil:'Inf. Complementares',ic:true,show:isGalpao,fields:[
+  {k:'gPeDir',l:'Pé-direito livre (m)',t:'num'},
+  {k:'gEstr',l:'Estrutura',t:'single',o:['Concreto pré-moldado','Concreto moldado in loco','Metálica','Alvenaria estrutural','Mista (concreto + metálica)',OUT]},
+  {k:'gCobEstr',l:'Estrutura da cobertura',t:'single',o:['Metálica (treliça/tesoura)','Madeira','Concreto pré-moldado',OUT]},
+  {k:'gPiso',l:'Piso do galpão',t:'single',o:['Concreto polido / industrial','Cimentado','Cerâmica Comercial','Porcelanato','Outro']},
+  {k:'gAdm',l:'Área administrativa / escritório',t:'single',o:['Sim, térrea','Sim, em mezanino','Não possui']},
+  {k:'gCarga',l:'Acesso de veículos de carga',t:'single',o:['Carreta','Caminhão (toco/truck)','Apenas utilitários','Sem acesso de veículos']},
+  {k:'gDocas',l:'Nº de docas',t:'num',opt:true},
+  {k:'gPatio',l:'Pátio de manobra / estacionamento',t:'single',o:['Sim, pavimentado','Sim, sem pavimentação','Não possui']},
+  {k:'gEnerg',l:'Energia',t:'single',o:['Monofásica','Bifásica','Trifásica','Subestação própria']},
+  {k:'gIncend',l:'Prevenção de incêndio',t:'multi',opt:true,o:['Extintores','Hidrantes','Sprinklers','Sinalização/iluminação de emergência','Não verificado']},
+  {k:'gObs',l:'Observações do galpão',t:'text',opt:true}
+ ]},
  {id:'condo',nome:'Condomínio',simil:'Emp. Patologias',show:isCondo,fields:[
-  {t:'grid',l:'Informações diversas',hint:'Nº de unidades da tipologia = Nº total de unidades (preenchido automático). Fração ideal vem da matrícula.',fields:[
+  {t:'grid',l:'Informações diversas',hint:'Fração ideal vem da matrícula.',fields:[
    {k:'cPred',l:'Nº de prédios',t:'num'},{k:'cUnid',l:'Nº total de unidades',t:'num'},{k:'cTaxa',l:'Taxa de condomínio (R$)',t:'num'}]},
   {k:'cOcup',l:'Ocupação do terreno',t:'multi',o:['Prédio(s)','Unidades Isoladas','Lazer','Garagens/Estacionamentos','Arruamento','Comércio','Lotes Vagos',OUT]},
   {k:'cConserv',l:'Estado de conservação do empreendimento',t:'single',o:['Em implantação ou na planta',...CONSERV.slice(1)]},
   {k:'cInfra',l:'Infraestrutura do empreendimento',t:'multi',all:true,o:['Água Potável','Esgoto Sanitário','Energia Elétrica','Telefone','Iluminação Pública','Pavimentação','Esgoto Pluvial',OUT]},
   {k:'cPadrao',l:'Padrão do empreendimento',t:'single',o:PADRAO},
-  {k:'cPos',l:'Posição',t:'single',o:POSICAO},
+  {k:'cPos',l:'Posição do terreno',t:'single',o:POSICAO},
   {k:'cCota',l:'Cota / greide',t:'single',o:COTA},
   {k:'cCerc',l:'Cercamento',t:'single',o:CERC},
   {k:'cCercF',l:'Tipo de cercamento – frente',t:'single',o:TCERC,when:d=>d.cCerc&&d.cCerc!=='Não Possui'},
@@ -621,35 +678,53 @@ const SCHEMA=[
   {k:'pEmail',l:'E-mail da administração',t:'email',opt:true}
  ]},
  {id:'patol',nome:'Patologias',simil:'Emp. Patologias',show:()=>true,fields:[
-  {k:'patVic',l:'Vícios de construção graves',hint:'✓ bom = não possui',t:'single',o:[NP,PVIC],bad:[PVIC]},
-  {k:'patDan',l:'Outros danos graves',hint:'✓ bom = não possui',t:'single',o:[NP,PVIC],bad:[PVIC]},
-  {k:'patEst',l:'Estabilidade e solidez',hint:'⚠ lógica inversa: ✓ bom = POSSUI',t:'single',o:[PP,NPVIC],bad:[NPVIC]},
-  {k:'patHab',l:'Condições de habitabilidade',hint:'⚠ lógica inversa: ✓ bom = POSSUI',t:'single',o:[PP,NPVIC],bad:[NPVIC]}
+  {k:'patVic',l:'Vícios de construção graves',hint:'✓ bom = não possui',t:'single',o:[NP,PVIC,NA],bad:[PVIC]},
+  {k:'patDan',l:'Outros danos graves',hint:'✓ bom = não possui',t:'single',o:[NP,PVIC,NA],bad:[PVIC]},
+  {k:'patEst',l:'Estabilidade e solidez',hint:'⚠ lógica inversa: ✓ bom = POSSUI',t:'single',o:[PP,NPVIC,NA],bad:[NPVIC]},
+  {k:'patHab',l:'Condições de habitabilidade',hint:'⚠ lógica inversa: ✓ bom = POSSUI',t:'single',o:[PP,NPVIC,NA],bad:[NPVIC]}
  ]},
- {id:'doc',nome:'Documentação',simil:'Manif./Especificação',show:()=>true,fields:[
-  {k:'conform',l:'Imóvel × documentação',hint:'área, cômodos, uso, ampliações não averbadas',t:'single',o:['Aparenta Conformidade com a Documentação','Não Aparenta Conformidade com a Documentação, Vide Informações Complementares'],bad:['Não Aparenta Conformidade com a Documentação, Vide Informações Complementares']}
+ {id:'doc',nome:'Manifestação',simil:'Manif./Especificação',show:()=>true,fields:[
+  {k:'conform',l:'Imóvel × documentação',hint:'área, cômodos, uso, ampliações não averbadas',t:'single',o:['Aparenta Conformidade Com a Documentação','Não Aparenta Conformidade Com a Documentação, Vide Informações Complementares'],bad:['Não Aparenta Conformidade Com a Documentação, Vide Informações Complementares']},
+  {k:'garantia',l:'Aceitação do imóvel como garantia',t:'single',o:['Sim, Somos Favoráveis à Aceitação do Imóvel Como Garantia','Não, Somos Contrários à Aceitação do Imóvel Como Garantia','Não se aplica'],bad:['Não, Somos Contrários à Aceitação do Imóvel Como Garantia']},
+  {k:'performance',l:'Performance percebida',t:'single',o:['Aparentemente Aquecido','Sem Destaque','Aparentemente Recessivo']},
+  {k:'ofertas',l:'Nível de ofertas no segmento',t:'single',o:['Aparentemente Alto','Sem Destaque','Aparentemente Baixo']},
+  {k:'liquidez',l:'Liquidez',t:'single',o:['Provavelmente Alta','Sem Destaque','Provavelmente Baixa']},
+  {k:'metodo',l:'Método',t:'single',o:['Comparativo de Dados','Involutivo','Renda','Evolutivo','Quantificação de Custo','Comparativo de Custo',OUT]},
+  {k:'fundamentacao',l:'Grau de fundamentação',t:'single',o:['Grau I','Grau II','Grau III','Não Classificável']},
+  {k:'precisao',l:'Grau de precisão',t:'single',o:['Grau I','Grau II','Grau III','Não Classificável']}
  ]}
 ];
+/* Padrões fixos do Matheus (aplicados em vistorias novas e nas antigas que não tiverem o campo) */
+const PADROES={performance:'Sem Destaque',ofertas:'Sem Destaque',liquidez:'Sem Destaque',metodo:'Comparativo de Dados',fundamentacao:'Grau II',precisao:'Grau III'};
+/* Converte textos antigos do app para os textos idênticos ao formulário da CAIXA */
+const MIGRA={'COBOGÓ':'COBOGO','Porcelanato 2º':'Porcelanato 2ª','Porcelanato 1º':'Porcelanato 1ª','Granito/Mármore 2º':'Granito/Mármore 2ª','Granito/Mármore 1º':'Granito/Mármore 1ª','Campo de Futebol/Golfe':'Campos de Futebol/Golfe','Equipamento de Segurança':'Equipamentos de Segurança','Playground':'Play Ground','Aparenta Conformidade com a Documentação':'Aparenta Conformidade Com a Documentação','Não Aparenta Conformidade com a Documentação, Vide Informações Complementares':'Não Aparenta Conformidade Com a Documentação, Vide Informações Complementares','Sem calçada perimétrica (50 cm de largura) para casas':'Sem calçada perimérica (50 cm de largura) para casas','Sem revestimento impermeável em áreas molhadas, altura mínima de 1,5':'Sem revestimento impermeável em áreas molhadas, altura mínima de 1,5 m'};
+function migrar(v){if(!v||v._mig>=2)return;const m=x=>MIGRA[x]||x;
+ Object.keys(v.d).forEach(k=>{const x=v.d[k];if(typeof x==='string')v.d[k]=m(x);else if(Array.isArray(x))v.d[k]=x.map(m)});
+ if(Array.isArray(v.d.equip)&&v.d.equip.includes(OUT)&&/^equip$/.test('equip'))v.d.equip=v.d.equip.map(x=>x===OUT?'Outros Equipamentos':x);
+ if(v.d.fachPrinc===OUT)v.d.fachPrinc=OUTC;if(v.d.fachDem===OUT)v.d.fachDem=OUTC;
+ ['g','m'].forEach(b=>{const r=v.req[b]||{};Object.keys(r).forEach(k=>{const n=m(k);if(n!==k){r[n]=r[k];delete r[k]}})});
+ v._mig=2;}
+function padroesComerc(v){const d=v.d;d.usos=['Comercial'];if(isSala(v)){d.uso='Comercial/Institucional';d.destinacao='Comercial/Institucional'}else{d.destin='Comercial/Institucional';d.tVoc='Comercial';d.implant=d.implant||'Isolado'}}
+function aplicarPadroes(v){if(!v||!v.d)return;Object.entries(PADROES).forEach(([k,x])=>{if(v.d[k]===undefined)v.d[k]=x})}
 
-const REQ_G=['Multi familiaridade','Sem abastecimento de água com outorga','Não atende aberturas e afastamentos','Sem previsão ou solução de esgotamento sanitário','Vide Informações Complementares','Sem cota de soleira que impeça a entrada de água de chuva','Sem medição individualizada de água','Sem medição individualizada de gás','Sem medição individualizada de energia elétrica','Sem proteção de talude','Sem revestimento de piso nas áreas molhadas','Sem energia elétrica fornecida pela Concessionária Local','Sem iluminação na via do lote ou via interna do condomínio (exceto se proibido por exigência ambiental)','Sem via de acesso ao lote (pavimentada ou não)','Sem solução de drenagem no lote (não exigido para imóveis usados)','Indícios de contaminação do terreno','Umidade nas paredes, lajes, forros e pisos','Solapamento visível de alicerces ou fundações','Trincas ou rachaduras que comprometam a estabilidade ou solidez do imóvel','Abaulamento da cobertura e danos visíveis na sua estrutura, no caso de Casas','Indício de cupim em todo tipo de madeira aplicada na estrutura da cobertura e das esquadrias'];
-const REQ_M=['Unidade derivada de empreendimento que não possui via pavimentada','Sem forro ou laje em todos os cômodos internos','Sem portas ou janelas em todas as aberturas de quartos, banheiros e vãos externos','Sem coberturas de tanques','Sem rede elétrica com mínimo de 04 circuitos (um exclusivo para o banheiro)','Sem reservatório de água (mínimo 500L)','Sem revestimento interno, externo e pintura','Sem calçada perimétrica (50 cm de largura) para casas','Sem cobertura em telha cerâmica ou concreto (se telha de fibrocimento, mínimo 6mm, com laje) (não exigido para imóveis usados)','Não atende aos critérios para geminação','Sem revestimento impermeável em áreas molhadas, altura mínima de 1,5','Sem arejador em torneiras de banheiros e lavabos (responsabilidade ambiental)','Sem bacia sanitária com dispositivo de duplo fluxo (responsabilidade ambiental)','Sem revestimento impermeável no box do banheiro, até alt. mín. de 1,50 m, e barra impermeável sobre lavatório, pia de cozinha e tanque','Compra Assistida – Cômodos da UH: sala, 01 dormitório (mínimo), cozinha, área de serviço e banheiro','Compra Assistida – Sistema construtivo normatizado ou com DATec','Compra Assistida – Piso: revestimento impermeável nas áreas molhadas e piso nos demais cômodos','Compra Assistida – Paredes externas: com revestimento e pintura suficientes para garantir a integridade do imóvel','Compra Assistida – Paredes internas: com revestimento e pintura suficientes; revestimento impermeável nas áreas molhadas (banheiro)','Compra Assistida – Portas e janelas externas e portas internas nos quartos e banheiros, íntegras e funcionais','Compra Assistida – Instalações elétricas e hidráulicas íntegras com louças e metais instalados e funcionais','Compra Assistida – Existência de reservatório em casas','Compra Assistida – Cobertura com estrutura íntegra em laje ou telha','Via sem solução de escoamento pluvial'];
+const REQ_G=['Multi familiaridade','Sem abastecimento de água com outorga','Não atende aberturas e afastamentos','Sem previsão ou solução de esgotamento sanitário','Não atende aos critérios para geminação','Cota de soleira que impeça a entrada de água de chuva','Medição individualizada de água','Medição individualizada de gás','Proteção de talude','Revestimento de piso nas áreas molhadas','Vide Informações Complementares','Sem cota de soleira que impeça a entrada de água de chuva','Sem medição individualizada de água','Sem medição individualizada de gás','Sem medição individualizada de energia elétrica','Sem proteção de talude','Sem revestimento de piso nas áreas molhadas','Sem energia elétrica fornecida pela Concessionária Local','Sem iluminação na via do lote ou via interna do condomínio (exceto se proibido por exigência ambiental)','Sem via de acesso ao lote (pavimentada ou não)','Sem solução de drenagem no lote (não exigido para imóveis usados)','Indícios de contaminação do terreno','Umidade nas paredes, lajes, forros e pisos','Solapamento visível de alicerces ou fundações','Trincas ou rachaduras que comprometam a estabilidade ou solidez do imóvel','Abaulamento da cobertura e danos visíveis na sua estrutura, no caso de Casas','Indício de cupim em todo tipo de madeira aplicada na estrutura da cobertura e das esquadrias'];
+const REQ_M=['Via pavimentada sem equipamentos de escoamento pluvial','Unidade derivada de empreendimento que não possui via pavimentada','Sem forro ou laje em todos os cômodos internos','Sem portas ou janelas em todas as aberturas de quartos, banheiros e vãos externos','Sem coberturas de tanques','Sem rede elétrica com mínimo de 04 circuitos (um exclusivo para o banheiro)','Sem reservatório de água (mínimo 500L)','Sem revestimento interno, externo e pintura','Sem calçada perimérica (50 cm de largura) para casas','Sem cobertura em telha cerâmica ou concreto (se telha de fibrocimento, mínimo 6mm, com laje) (não exigido para imóveis usados)','Não atende aos critérios para geminação','Sem revestimento impermeável em áreas molhadas, altura mínima de 1,5 m','Sem arejador em torneiras de banheiros e lavabos (responsabilidade ambiental)','Sem bacia sanitária com dispositivo de duplo fluxo (responsabilidade ambiental)','Sem revestimento impermeável no box do banheiro, até altura mínima de 1,50 m, e barra impermeável sobre lavatório, pia de cozinha e tanque','Compra Assistida – Cômodos da UH: sala, 01 dormitório (mínimo), cozinha, área de serviço e banheiro','Compra Assistida – Sistema construtivo normatizado ou com DATec','Compra Assistida – Piso: revestimento impermeável (a exemplo de cerâmica) nas áreas molhadas (banheiro e cozinha) e piso nos demais cômodos (cerâmico, vinílico, madeira, dentre outros)','Compra Assistida – Paredes externas: com revestimento e pintura suficientes para garantir a integridade do imóvel','Compra Assistida – Paredes internas: com revestimento e pintura suficientes para garantir a integridade e salubridade do imóvel. Com revestimento impermeável nas áreas molhadas (banheiro)','Compra Assistida – Portas e janelas externas e portas internas nos quartos e banheiros, em situação íntegra e funcional','Compra Assistida – Instalações elétricas e hidráulicas íntegras com louças e metais (bacia sanitária, lavatório, pias e tanque com respectivas torneiras) instalados e funcionais','Compra Assistida – Existência de reservatório em casas','Compra Assistida – Cobertura com estrutura íntegra em laje ou telha'];
 
 /* Sugestões automáticas para conferir nos Requisitos (não marcam sozinhas) */
 function sugestoes(v){
  const d=v.d,S=[],inf=d.infra||[],has=x=>inf.includes(x),infraOk=inf.length>0;
- const G=(i,why)=>S.push({b:'g',i:REQ_G[i],why}), M=(i,why)=>v.mcmv&&S.push({b:'m',i:REQ_M[i],why});
- if(d.pisoMolh==='Cimentado')G(10,'piso de área molhada cimentado');
- if(d.patVic===PVIC||d.patDan===PVIC){G(16,'patologia grave marcada');G(18,'patologia grave marcada')}
- if(d.patEst===NPVIC)G(18,'estabilidade/solidez comprometida');
- if(infraOk&&!has('Energia Elétrica'))G(11,'sem energia elétrica no entorno');
- if(infraOk&&!has('Iluminação Pública'))G(12,'sem iluminação pública no entorno');
- if(infraOk&&!has('Esgoto Sanitário'))G(3,'sem rede de esgoto – conferir solução individual');
- if(infraOk&&!has('Pavimentação'))M(0,'sem pavimentação no entorno');
- if(infraOk&&!has('Esgoto Pluvial'))M(23,'sem esgoto pluvial no entorno');
- if(d.teto==='Telhado aparente')M(1,'teto = telhado aparente');
- if(/(fibrocimento|metálica), sem laje/.test(d.cobert||''))M(8,'cobertura fibrocimento/metálica sem laje');
- const key=s=>s.b==='g'?'g':'m';
- return S.filter(s=>!((v.req[key(s)]||{})[s.i]!==undefined));
+ const G=(t,why)=>S.push({b:'g',i:t,why}), M=(t,why)=>v.mcmv&&S.push({b:'m',i:t,why});
+ if(d.pisoMolh==='Cimentado')G('Sem revestimento de piso nas áreas molhadas','piso de área molhada cimentado');
+ if(d.patVic===PVIC||d.patDan===PVIC){G('Umidade nas paredes, lajes, forros e pisos','patologia grave marcada');G('Trincas ou rachaduras que comprometam a estabilidade ou solidez do imóvel','patologia grave marcada')}
+ if(d.patEst===NPVIC)G('Trincas ou rachaduras que comprometam a estabilidade ou solidez do imóvel','estabilidade/solidez comprometida');
+ if(infraOk&&!has('Energia Elétrica'))G('Sem energia elétrica fornecida pela Concessionária Local','sem energia elétrica no entorno');
+ if(infraOk&&!has('Iluminação Pública'))G('Sem iluminação na via do lote ou via interna do condomínio (exceto se proibido por exigência ambiental)','sem iluminação pública no entorno');
+ if(infraOk&&!has('Esgoto Sanitário'))G('Sem previsão ou solução de esgotamento sanitário','sem rede de esgoto – conferir solução individual');
+ if(infraOk&&!has('Pavimentação'))M('Unidade derivada de empreendimento que não possui via pavimentada','sem pavimentação no entorno');
+ if(infraOk&&has('Pavimentação')&&!has('Esgoto Pluvial'))M('Via pavimentada sem equipamentos de escoamento pluvial','via pavimentada sem esgoto pluvial');
+ if(d.teto==='Telhado aparente')M('Sem forro ou laje em todos os cômodos internos','teto = telhado aparente');
+ if(/(fibrocimento|metálica), sem laje/.test(d.cobert||''))M('Sem cobertura em telha cerâmica ou concreto (se telha de fibrocimento, mínimo 6mm, com laje) (não exigido para imóveis usados)','cobertura fibrocimento/metálica sem laje');
+ return S.filter(s=>(v.req[s.b]||{})[s.i]===undefined);
 }
 
 /* ======================= ESTADO / ARMAZENAMENTO ======================= */
@@ -682,6 +757,10 @@ window.APP={
 };
 addEventListener('online',()=>{if(window.SYNC&&window.SYNC.user)APP.status('pend')});
 addEventListener('offline',()=>{if(syncState!=='off')APP.status('offline')});
+function excluir(v){
+ modal(`<h3>Excluir vistoria?</h3><p><b>${esc(v.os||'(sem nº de OS)')}</b><br><span class="hint">${esc(v.tipologia)} · ${esc(v.end||'')}</span></p><p>Ela será apagada <b>em todos os aparelhos</b> sincronizados. Esta ação não pode ser desfeita.</p><p class="hint">Dica: gere o PDF antes, se quiser guardar uma cópia.</p>`,
+ [['Cancelar'],['Excluir',()=>{const id=v.id;DB.vist=DB.vist.filter(x=>x.id!==id);DB.del[id]=Date.now();if(cur&&cur.id===id){cur=null;view='home'}persist();if(window.SYNC)window.SYNC.del(id,DB.del[id]);render();toast('Vistoria excluída')},false,'dng']]);
+}
 function contaModal(){
  const S=window.SYNC;
  if(syncState==='off')return modal('<h3>Sincronização</h3><p>Não configurada. Preencha o bloco <b>FIREBASE_CONFIG</b> no index.html (veja o guia).</p>',[['Fechar']]);
@@ -697,10 +776,10 @@ const hoje=()=>{const t=new Date();return new Date(t-t.getTimezoneOffset()*6e4).
 const fmtD=s=>s?s.split('-').reverse().join('/'):'';
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800)}
 const secs=v=>SCHEMA.filter(s=>s.show(v));
-const flat=fs=>fs.flatMap(f=>f.t==='grid'?f.fields:[f]);
+const flat=fs=>fs.flatMap(f=>f.t==='grid'?f.fields.map(x=>f.when&&!x.when?{...x,when:f.when}:x):[f]);
 const isOut=x=>typeof x==='string'&&/^Outr/.test(x);
 function filled(f,d){const x=d[f.k];return f.t==='multi'?!!(x&&x.length):x!==undefined&&x!==null&&x!==''}
-function prog(s,v){const fs=flat(s.fields).filter(f=>f.t!=='fixed'&&!f.opt&&(!f.when||f.when(v.d)));return[fs.filter(f=>filled(f,v.d)).length,fs.length]}
+function prog(s,v){const fs=flat(s.fields).filter(f=>f.t!=='fixed'&&!f.opt&&(!f.when||f.when(v.d,v)));return[fs.filter(f=>filled(f,v.d)).length,fs.length]}
 function progTotal(v){let a=0,b=0;secs(v).forEach(s=>{const[x,y]=prog(s,v);a+=x;b+=y});return b?Math.round(a/b*100):0}
 
 /* ======================= RENDER ======================= */
@@ -711,7 +790,7 @@ function renderHome(){
  const L=[...DB.vist].sort((a,b)=>b.upd-a.upd);
  $('main').innerHTML=(syncState==='login'?`<div class="warn">🔒 Entre na sua conta para sincronizar as vistorias entre os aparelhos. <button class="btn sm" data-act="conta">Entrar</button></div>`:'')+(memOnly?`<div class="warn">⚠ O armazenamento deste navegador não está disponível: os dados ficam só enquanto a página estiver aberta. Exporte o JSON ao terminar.</div>`:'')+
  `<div class="card"><div class="sech"><h2>Vistorias</h2><span class="simil">${L.length} salva(s)</span></div>
- <div class="vlist">${L.length?L.map(v=>`<div class="item"><div class="info" data-act="open" data-id="${v.id}"><b>${esc(v.os||'(sem nº de OS)')}</b><span>${esc(v.tipologia)}${v.mcmv?' · FGTS/MCMV':''} · ${esc(v.end||'')} · ${new Date(v.upd).toLocaleDateString('pt-BR')}</span><div class="bar"><i style="width:${progTotal(v)}%"></i></div></div><button class="btn sm sec" data-act="open" data-id="${v.id}">Abrir</button></div>`).join(''):'<div class="empty">Nenhuma vistoria ainda.<br>Toque em <b>+ Nova vistoria</b>.</div>'}</div></div>
+ <div class="vlist">${L.length?L.map(v=>`<div class="item"><div class="info" data-act="open" data-id="${v.id}"><b>${esc(v.os||'(sem nº de OS)')}</b><span>${esc(v.tipologia)}${prodTxt(v)} · ${esc(v.end||'')} · ${new Date(v.upd).toLocaleDateString('pt-BR')}</span><div class="bar"><i style="width:${progTotal(v)}%"></i></div></div><button class="btn sm sec" data-act="open" data-id="${v.id}">Abrir</button><button class="btn sm dng icon" data-act="delv" data-id="${v.id}" aria-label="Excluir">🗑</button></div>`).join(''):'<div class="empty">Nenhuma vistoria ainda.<br>Toque em <b>+ Nova vistoria</b>.</div>'}</div></div>
  <p class="hint">Os dados ficam salvos neste aparelho/navegador. Use <b>⋯ → Backup</b> com frequência e guarde o JSON na pasta da OS.</p>`;
  $('foot').innerHTML=`<button class="btn sec" data-act="pdfAll">PDF (todas)</button><button class="btn" data-act="new">+ Nova vistoria</button>`;
 }
@@ -720,7 +799,7 @@ function renderEdit(){
  const S=secs(cur);if(secIdx>S.length+1)secIdx=S.length+1;
  const tabs=S.map((s,i)=>{const[a,b]=prog(s,cur);return`<button class="tab ${i===secIdx?'on':''}" data-act="sec" data-i="${i}">${s.nome}<span class="pg">${a}/${b}</span></button>`}).join('')+
   `<button class="tab ${secIdx===S.length?'on':''}" data-act="sec" data-i="${S.length}">Requisitos</button><button class="tab ${secIdx===S.length+1?'on':''}" data-act="sec" data-i="${S.length+1}">📋 Transcrição</button>`;
- $('hdr').innerHTML=`<div class="hrow"><button class="hbtn" data-act="home">‹ Lista</button><h1>${esc(cur.os||'(sem nº de OS)')}<small>${esc(cur.tipologia)}${cur.mcmv?' · FGTS/MCMV':''} · ${progTotal(cur)}% preenchido</small></h1>${syncBadge()}<button class="hbtn" data-act="vmenu">⋯</button></div><nav class="tabs" id="tabs">${tabs}</nav>`;
+ $('hdr').innerHTML=`<div class="hrow"><button class="hbtn" data-act="home">‹ Lista</button><h1>${esc(cur.os||'(sem nº de OS)')}<small>${esc(cur.tipologia)}${prodTxt(cur)} · ${progTotal(cur)}% preenchido</small></h1>${syncBadge()}<button class="hbtn" data-act="vmenu">⋯</button></div><nav class="tabs" id="tabs">${tabs}</nav>`;
  const t=$('tabs').querySelector('.on');if(t)t.scrollIntoView({inline:'center',block:'nearest'});
  let html;
  if(secIdx<S.length)html=secHTML(S[secIdx]);else if(secIdx===S.length)html=reqHTML();else html=trHTML();
@@ -730,7 +809,7 @@ function renderEdit(){
 }
 
 function fieldHTML(f,d){
- if(f.when&&!f.when(d))return'';
+ if(f.when&&!f.when(d,cur))return'';
  const val=d[f.k];let inner='';
  if(f.t==='single'||f.t==='multi'){
   const sel=f.t==='single'?[val]:(val||[]);
@@ -739,6 +818,7 @@ function fieldHTML(f,d){
   (f.qty||[]).forEach(q=>{if(sel.includes(q))inner+=`<label class="sub">${esc(q)} – nº de cômodos<input type="number" inputmode="numeric" min="0" data-act="in" data-k="${esc(f.k+'__'+q)}" value="${esc(d[f.k+'__'+q])}"></label>`});
   if(sel.some(x=>isOut(x)||(f.bad&&f.bad.includes(x))))inner+=`<textarea data-act="in" data-k="${f.k}__obs" placeholder="Descreva (vai para Informações Complementares)">${esc(d[f.k+'__obs'])}</textarea>`;
  }else if(f.t==='fixed'){inner=`<div class="fixed">${esc(f.v)}</div>`}
+ else if(f.t==='count'){inner=`<div class="stepper"><button data-act="dec" data-k="${f.k}" aria-label="menos">−</button><input type="number" inputmode="numeric" min="0" data-act="in" data-k="${f.k}" value="${esc(val)}"><button data-act="inc" data-k="${f.k}" aria-label="mais">+</button></div>`}
  else{const ty={num:'number',date:'date',tel:'tel',email:'email'}[f.t]||'text';
   inner=`<input type="${ty}" ${f.t==='num'?'inputmode="decimal" step="any" min="0"':''} data-act="in" data-k="${f.k}" value="${esc(val)}">`}
  const ok=f.t==='fixed'||filled(f,d);
@@ -750,6 +830,7 @@ function secHTML(s){
  let h=`<div class="card"><div class="sech"><h2>${s.nome}</h2><span class="simil">SIMIL › ${s.simil}</span></div>`;
  if(s.perfil){const P=Object.keys(DB.perfis);h+=`<div class="row noprint" style="margin-bottom:8px"><button class="btn sm sec" data-act="perfilSave">💾 Salvar como perfil de bairro</button>${P.length?`<select data-act="perfilApply" style="width:auto;flex:1;min-width:180px"><option value="">Aplicar perfil de bairro…</option>${P.map(p=>`<option>${esc(p)}</option>`).join('')}</select>`:''}</div>`}
  s.fields.forEach(f=>{
+  if(f.t==='grid'&&f.when&&!f.when(d,cur))return;
   if(f.t==='grid')h+=`<div class="field"><div class="lbl">${esc(f.l)}${f.hint?`<small>· ${esc(f.hint)}</small>`:''}</div><div class="grid">${f.fields.map(x=>fieldHTML(x,d)).join('')}</div></div>`;
   else h+=fieldHTML(f,d);
  });
@@ -790,9 +871,10 @@ function trData(){
  const d=cur.d,G={},IC=[];
  const add=(tab,l,v)=>{(G[tab]=G[tab]||[]).push([l,v])};
  secs(cur).forEach(s=>{
-  const tab=s.simil.replace(' – Administração','');
+  const tab=s.simil.replace(/ – .*/,'');
+  if(s.ic){const L=flat(s.fields).map(f=>[f.l.replace(/ \(m\)$/,''),fmtVal(f,d)]).filter(([,v])=>v!==''&&v!=='—').map(([l,v])=>l+': '+v+(l==='Pé-direito livre'?' m':''));if(L.length)IC.push('Galpão – '+L.join('; ')+'.');return}
   flat(s.fields).forEach(f=>{
-   if(f.when&&!f.when(d))return;
+   if(f.when&&!f.when(d,cur))return;
    const fv=fmtVal(f,d);add(tab,f.l,fv===''&&f.opt?'—':fv);
    if(f.k==='cUnid'&&d.cUnid)add(tab,'Nº de unidades da tipologia',d.cUnid);
    if(d[f.k+'__obs'])IC.push(`${f.l}: ${d[f.k+'__obs']}`);
@@ -846,7 +928,7 @@ function pdfVistoria(doc,v,first){
  doc.setTextColor('#000000');
  const {G:tabs,IC}=trDataFor(v);
  doc.autoTable({startY:27,margin:{left:M,right:M},theme:'grid',styles:{fontSize:9.5,cellPadding:1.8,lineColor:'#B3B3B3',lineWidth:.2},
-  body:[['Nº da OS',pdfTxt(v.os||'—')],['Endereço / bairro',pdfTxt(v.end||'—')],['Tipologia',pdfTxt(v.tipologia)+(v.mcmv?' · FGTS/MCMV':'')],['Data da vistoria',fmtD(v.d.dataVist)||'—'],['Preenchimento',progTotal(v)+'%']],
+  body:[['Nº da OS',pdfTxt(v.os||'—')],['Endereço / bairro',pdfTxt(v.end||'—')],['Tipologia',pdfTxt(v.tipologia)+prodTxt(v)],['Data da vistoria',fmtD(v.d.dataVist)||'—'],['Preenchimento',progTotal(v)+'%']],
   columnStyles:{0:{fontStyle:'bold',cellWidth:48,fillColor:'#e8f0e8'}}});
  tabs.forEach(([tab,rows])=>{
   doc.autoTable({startY:doc.lastAutoTable.finalY+5,margin:{left:M,right:M},theme:'grid',
@@ -882,23 +964,24 @@ function modal(html,btns){
  btns.forEach(([t,fn,keep,cls])=>{const b=document.createElement('button');b.className='btn '+(cls||(fn?'':'sec'));b.textContent=t;b.onclick=()=>{const r=fn&&fn(m);if(!keep&&r!==false)m.remove()};m.querySelector('#mb').appendChild(b)});
  m.addEventListener('click',e=>{if(e.target===m)m.remove()});document.body.appendChild(m);return m;
 }
+const prodTxt=v=>v.mcmv?' · FGTS/MCMV':v.sbpe?' · SBPE':'';
 function osForm(v){
  const isNew=!v;v=v||{os:'',end:'',tipologia:'Casa',mcmv:false};
  modal(`<h3>${isNew?'Nova vistoria':'Dados da OS'}</h3>
  <label>Nº da OS</label><input type="text" id="fOs" value="${esc(v.os)}" placeholder="6990.xxxx.xxxxxxxxx/2026.01.01">
  <label>Endereço / bairro (referência)</label><input type="text" id="fEnd" value="${esc(v.end)}">
  <label>Tipologia</label><div class="chips" id="fTip">${TIPOLOGIAS.map(t=>`<button class="chip ${t===v.tipologia?'on':''}" data-t="${t}">${t}</button>`).join('')}</div>
- <label>Produto</label><div class="chips"><button class="chip ${v.mcmv?'on':''}" id="fMc">FGTS / MCMV</button></div>`,
+ <label>Produto</label><div class="chips" id="fProd"><button class="chip ${v.mcmv?'on':''}" id="fMc">FGTS / MCMV</button><button class="chip ${v.sbpe?'on':''}" id="fSb">SBPE</button></div>`,
  [['Cancelar'],[isNew?'Criar':'Salvar',m=>{
-  const tip=m.querySelector('#fTip .on').dataset.t,o={os:m.querySelector('#fOs').value.trim(),end:m.querySelector('#fEnd').value.trim(),tipologia:tip,mcmv:m.querySelector('#fMc').classList.contains('on')};
+  const tip=m.querySelector('#fTip .on').dataset.t,o={os:m.querySelector('#fOs').value.trim(),end:m.querySelector('#fEnd').value.trim(),tipologia:tip,mcmv:m.querySelector('#fMc').classList.contains('on'),sbpe:m.querySelector('#fSb').classList.contains('on')};
   if(isNew){cur={id:Date.now().toString(36),cri:Date.now(),d:{tipoVist:'Interna e Externa',dataVist:hoje()},req:{g:{},m:{}},...o};
-   if(isCondo(cur)){cur.d.implant='Condomínio'}DB.vist.push(cur);secIdx=0;view='edit'}
+   if(isCondo(cur)){if(isApto(cur))cur.d.implantacao='Condomínio';else cur.d.implant='Condomínio'}if(isComerc(cur))padroesComerc(cur);aplicarPadroes(cur);DB.vist.push(cur);secIdx=0;view='edit'}
   else Object.assign(cur,o);
   save();render();window.scrollTo(0,0);
  }]]);
  const m=document.querySelector('.modal:last-child');
  m.querySelectorAll('#fTip .chip').forEach(b=>b.onclick=()=>{m.querySelectorAll('#fTip .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on')});
- m.querySelector('#fMc').onclick=e=>e.target.classList.toggle('on');
+ m.querySelectorAll('#fProd .chip').forEach(b=>b.onclick=()=>{const on=b.classList.contains('on');m.querySelectorAll('#fProd .chip').forEach(x=>x.classList.remove('on'));if(!on)b.classList.add('on')});
 }
 function importJSON(txt){
  try{const o=JSON.parse(txt);let n=0;
@@ -912,9 +995,10 @@ document.addEventListener('click',e=>{
  const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
  if(el.tagName==='SELECT')return;
  if(a==='new')return osForm();
+ if(a==='delv'){const v=DB.vist.find(x=>x.id===el.dataset.id);if(v)excluir(v);return}
  if(a==='conta')return contaModal();
  if(a==='pdfAll')return gerarPDF([...DB.vist].sort((a,b)=>b.upd-a.upd),'vistorias_SIMIL_'+hoje()+'.pdf');
- if(a==='open'){cur=DB.vist.find(v=>v.id===el.dataset.id);secIdx=0;view='edit';render();return window.scrollTo(0,0)}
+ if(a==='open'){cur=DB.vist.find(v=>v.id===el.dataset.id);migrar(cur);aplicarPadroes(cur);secIdx=0;view='edit';render();return window.scrollTo(0,0)}
  if(a==='home'){view='home';cur=null;render();return window.scrollTo(0,0)}
  if(a==='sec'){secIdx=+el.dataset.i;render();return window.scrollTo(0,0)}
  if(a==='prev'||a==='next'){secIdx+=a==='next'?1:-1;render();return window.scrollTo(0,0)}
@@ -929,7 +1013,7 @@ document.addEventListener('click',e=>{
   ['Editar dados da OS',()=>osForm(cur)],
   ['PDF desta vistoria',()=>gerarPDF([cur],'vistoria_'+nomeOS(cur)+'.pdf')],
   ['Exportar esta vistoria (JSON)',()=>download('vistoria_'+nomeOS(cur)+'.json',cur)],
-  ['Excluir',()=>{modal('<h3>Excluir vistoria?</h3><p>Esta ação não pode ser desfeita.</p>',[['Cancelar'],['Excluir',()=>{const id=cur.id;DB.vist=DB.vist.filter(v=>v!==cur);DB.del[id]=Date.now();cur=null;view='home';persist();if(window.SYNC)window.SYNC.del(id,DB.del[id]);render()},false,'dng']])},false,'dng'],
+  ['🗑 Excluir vistoria',()=>excluir(cur),false,'dng'],
   ['Fechar']]);
  if(!cur)return;
  const d=cur.d,k=el.dataset.k,f=k&&flat(SCHEMA.flatMap(s=>s.fields)).find(x=>x.k===k);
@@ -937,6 +1021,7 @@ document.addEventListener('click',e=>{
   if(f.t==='single'){d[k]=d[k]===o?undefined:o;if(d[k]===undefined)delete d[k]}
   else{let s=d[k]||[];s=s.includes(o)?s.filter(x=>x!==o):[...s,o];if(f.excl)s=o===f.excl?(s.includes(o)?[o]:[]):s.filter(x=>x!==f.excl);d[k]=s}
   save();render();return}
+ if(a==='inc'||a==='dec'){const n=Math.max(0,(parseInt(d[k])||0)+(a==='inc'?1:-1));if(n)d[k]=String(n);else delete d[k];save();render();return}
  if(a==='all'){d[k]=f.o.filter(o=>!isOut(o));save();render();return}
  if(a==='none'){d[k]=[];save();render();return}
  if(a==='req'){const b=el.dataset.b,it=el.dataset.it;if(cur.req[b][it]!==undefined)delete cur.req[b][it];else{cur.req[b][it]='';cur.reqNA=false}cur.reqConf=null;save();render();return}
